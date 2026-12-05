@@ -579,7 +579,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 child: Column(
                   children: [
                     const Text(
-                      'Personal Tracker v2.3.2',
+                      'Personal Tracker v3.0.0',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Colors.grey,
