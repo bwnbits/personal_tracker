@@ -47,6 +47,10 @@ class NetworkSpeedService : Service() {
         super.onDestroy()
     }
 
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        stopSelf(startId)
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     private fun createNotification(title: String, content: String): Notification {
