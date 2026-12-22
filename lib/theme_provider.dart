@@ -194,6 +194,27 @@ class ThemeProvider with ChangeNotifier {
   static const String customBKey = 'custom_b';
   static const String fontKey = 'font_family';
 
+  static const Set<String> _validThemeNames = {
+    'system',
+    'light',
+    'dark',
+    'guava',
+    'pineapple',
+    'greyscale',
+    'grape',
+    'peach',
+    'bwnbits_cream',
+    customThemeKey,
+  };
+
+  static String normalizeThemeName(String themeName) {
+    if (themeName == 'creme') {
+      return 'bwnbits_cream';
+    }
+
+    return _validThemeNames.contains(themeName) ? themeName : 'system';
+  }
+
   // ---------------------------------------------------------------------------
   // CUSTOM RGB THEME
   // ---------------------------------------------------------------------------
@@ -244,6 +265,7 @@ class ThemeProvider with ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
 
     final savedTheme = prefs.getString('theme_preference') ?? 'system';
+    final themeName = normalizeThemeName(savedTheme);
 
     final savedFont = prefs.getString(fontKey) ?? 'System Default';
 
@@ -254,34 +276,30 @@ class ThemeProvider with ChangeNotifier {
     final animationsEnabled = prefs.getBool('animations_enabled') ?? true;
 
     ThemeData baseTheme;
-    String themeName = savedTheme;
-
-    if (savedTheme == 'light') {
+    if (themeName == 'light') {
       baseTheme = lightTheme;
-    } else if (savedTheme == 'dark') {
+    } else if (themeName == 'dark') {
       baseTheme = darkTheme;
-    } else if (savedTheme == 'guava') {
+    } else if (themeName == 'guava') {
       baseTheme = guavaTheme;
-    } else if (savedTheme == 'pineapple') {
+    } else if (themeName == 'pineapple') {
       baseTheme = pineappleTheme;
-    } else if (savedTheme == 'greyscale') {
+    } else if (themeName == 'greyscale') {
       baseTheme = greyscaleTheme;
-    } else if (savedTheme == 'grape') {
+    } else if (themeName == 'grape') {
       baseTheme = grapeTheme;
-    } else if (savedTheme == 'peach') {
+    } else if (themeName == 'peach') {
       baseTheme = peachTheme;
-    } else if (savedTheme == 'creme' || savedTheme == 'bwnbits_cream') {
+    } else if (themeName == 'bwnbits_cream') {
       baseTheme = bwnbitsCreamTheme;
-    } else if (savedTheme == customThemeKey) {
+    } else if (themeName == customThemeKey) {
       final r = prefs.getInt(customRKey) ?? 0;
       final g = prefs.getInt(customGKey) ?? 0;
       final b = prefs.getInt(customBKey) ?? 0;
 
       baseTheme = _createCustomTheme(r, g, b);
-      themeName = customThemeKey;
     } else {
       baseTheme = lightTheme;
-      themeName = 'system';
     }
 
     final finalTheme = baseTheme.copyWith(
@@ -317,33 +335,34 @@ class ThemeProvider with ChangeNotifier {
 
   void setTheme(String themeName) async {
     final prefs = await SharedPreferences.getInstance();
+    final normalizedThemeName = normalizeThemeName(themeName);
 
     await prefs.setString(
       'theme_preference',
-      themeName,
+      normalizedThemeName,
     );
 
-    _themeName = themeName;
+    _themeName = normalizedThemeName;
 
     ThemeData baseTheme;
 
-    if (themeName == 'light') {
+    if (normalizedThemeName == 'light') {
       baseTheme = lightTheme;
-    } else if (themeName == 'dark') {
+    } else if (normalizedThemeName == 'dark') {
       baseTheme = darkTheme;
-    } else if (themeName == 'guava') {
+    } else if (normalizedThemeName == 'guava') {
       baseTheme = guavaTheme;
-    } else if (themeName == 'pineapple') {
+    } else if (normalizedThemeName == 'pineapple') {
       baseTheme = pineappleTheme;
-    } else if (themeName == 'greyscale') {
+    } else if (normalizedThemeName == 'greyscale') {
       baseTheme = greyscaleTheme;
-    } else if (themeName == 'grape') {
+    } else if (normalizedThemeName == 'grape') {
       baseTheme = grapeTheme;
-    } else if (themeName == 'peach') {
+    } else if (normalizedThemeName == 'peach') {
       baseTheme = peachTheme;
-    } else if (themeName == 'creme' || themeName == 'bwnbits_cream') {
+    } else if (normalizedThemeName == 'bwnbits_cream') {
       baseTheme = bwnbitsCreamTheme;
-    } else if (themeName == customThemeKey) {
+    } else if (normalizedThemeName == customThemeKey) {
       final r = prefs.getInt(customRKey) ?? 0;
       final g = prefs.getInt(customGKey) ?? 0;
       final b = prefs.getInt(customBKey) ?? 0;

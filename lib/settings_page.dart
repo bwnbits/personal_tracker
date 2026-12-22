@@ -24,6 +24,19 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  static const Set<String> _themeValues = {
+    'system',
+    'light',
+    'dark',
+    'guava',
+    'pineapple',
+    'greyscale',
+    'grape',
+    'peach',
+    'bwnbits_cream',
+    ThemeProvider.customThemeKey,
+  };
+
   double _red = 0;
   double _green = 0;
   double _blue = 0;
@@ -121,6 +134,9 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
+    final dropdownThemeName = _themeValues.contains(themeProvider.themeName)
+        ? themeProvider.themeName
+        : 'system';
 
     return Scaffold(
       appBar: AppBar(
@@ -162,7 +178,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         ),
                       ),
                       DropdownButton<String>(
-                        value: themeProvider.themeName,
+                        value: dropdownThemeName,
                         underline: const SizedBox(),
                         items: const [
                           DropdownMenuItem(
@@ -209,6 +225,11 @@ class _SettingsPageState extends State<SettingsPage> {
                           DropdownMenuItem(
                             value: 'bwnbits_cream',
                             child: Text('Bwnbits Cream'),
+                          ),
+
+                          DropdownMenuItem(
+                            value: ThemeProvider.customThemeKey,
+                            child: Text('Custom RGB'),
                           ),
                         ],
                         onChanged: (newValue) {
